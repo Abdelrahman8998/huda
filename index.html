@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدى — رفيقك للقرآن والصلاة</title>
+<meta name="description" content="هدى: مواقيت الصلاة، المصحف كاملًا، الأذكار، القبلة، والراديو — يعمل بدون إنترنت.">
+<meta name="theme-color" content="#0f5c46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="هدى">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="page">
+  <p class="greet" id="greet">السلام عليكم</p>
+  <p class="hijri" id="hijri"></p>
+
+  <section id="prayerCard"></section>
+
+  <nav class="grid-6" aria-label="أقسام التطبيق">
+    <a class="tile" href="quran.html"><span id="i-book"></span>القرآن</a>
+    <a class="tile" href="prayer.html"><span id="i-prayer"></span>الصلاة</a>
+    <a class="tile" href="adhkar.html"><span id="i-beads"></span>الأذكار</a>
+    <a class="tile" href="qibla.html"><span id="i-compass"></span>القبلة</a>
+    <a class="tile" href="radio.html"><span id="i-radio"></span>الراديو</a>
+    <a class="tile" href="tasbeeh.html"><span id="i-counter"></span>السبحة</a>
+  </nav>
+
+  <section id="resumeCard"></section>
+  <section id="ayahCard"></section>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/prayer-times.js"></script>
+<script src="js/data/quran.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المزيد — هدى</title>
+<meta name="theme-color" content="#0f5c46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="page">
+  <h1 class="page-title">المزيد</h1>
+  <p class="page-sub">أدوات التطبيق ومعلوماته</p>
+
+  <div class="grid-6" style="margin-top:0">
+    <a class="tile" href="qibla.html"><span id="i-compass"></span>القبلة</a>
+    <a class="tile" href="radio.html"><span id="i-radio"></span>الراديو</a>
+    <a class="tile" href="tasbeeh.html"><span id="i-counter"></span>السبحة</a>
+    <a class="tile" href="prayer.html"><span id="i-prayer"></span>الإعدادات</a>
+    <a class="tile" href="quran.html"><span id="i-book"></span>المصحف</a>
+    <a class="tile" href="adhkar.html"><span id="i-beads"></span>الأذكار</a>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <p class="card-title">عن التطبيق</p>
+    <p style="margin:0 0 10px;font-size:14.5px">هدى تطبيق ويب يعمل على الهاتف والكمبيوتر، ويُثبَّت على الشاشة الرئيسية. النصوص والمواقيت محفوظة على جهازك، فالمصحف والأذكار يعملان بدون إنترنت.</p>
+    <div class="field"><span class="muted tiny">النص القرآني</span><span class="spacer"></span><span class="tiny">المصحف العثماني — alquran.cloud</span></div>
+    <div class="field"><span class="muted tiny">التلاوات</span><span class="spacer"></span><span class="tiny">mp3quran.net · everyayah.com</span></div>
+    <div class="field"><span class="muted tiny">الأذكار</span><span class="spacer"></span><span class="tiny">حصن المسلم — القحطاني</span></div>
+    <div class="field"><span class="muted tiny">حساب المواقيت</span><span class="spacer"></span><span class="tiny">على الجهاز (خوارزمية PrayTimes)</span></div>
+    <div class="field"><span class="muted tiny">الإصدار</span><span class="spacer"></span><span class="tiny num">1.0.0</span></div>
+  </div>
+
+  <div class="notice" style="margin-top:12px" id="installNote"></div>
+</main>
+<script src="js/core.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    Huda.chrome('more.html');
+    Huda.registerSW();
+    ['compass','radio','counter','prayer','book','beads'].forEach(function (k) {
+      var el = document.getElementById('i-' + k);
+      if (el) el.innerHTML = Huda.icon(k);
+    });
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    document.getElementById('installNote').innerHTML = Huda.icon('info') +
+      '<div>' + (standalone
+        ? 'التطبيق مثبَّت ويعمل كتطبيق مستقل.'
+        : 'للتثبيت: من كروم على أندرويد اختر «إضافة إلى الشاشة الرئيسية»، ومن سفاري على آيفون زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».') + '</div>';
+  });
+</script>
+</body>
+</html>

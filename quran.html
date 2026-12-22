@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القرآن — هدى</title>
+<meta name="theme-color" content="#0f5c46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="page" id="listView">
+  <h1 class="page-title">المصحف</h1>
+  <p class="page-sub">١١٤ سورة · النص العثماني كاملًا، ويعمل بدون إنترنت</p>
+  <div class="search-wrap">
+    <span id="i-search"></span>
+    <input class="input" id="surahSearch" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off">
+  </div>
+  <div class="card" style="padding:6px 14px"><ul class="surah-list" id="surahList"></ul></div>
+</main>
+
+<main id="readerView" hidden>
+  <div class="reader-top">
+    <button class="icon-btn" id="backBtn" aria-label="رجوع"></button>
+    <div style="flex:1"><div class="r-title" id="rTitle"></div><div class="r-sub" id="rSub"></div></div>
+    <button class="icon-btn" id="fontBtn" aria-label="حجم الخط">A</button>
+    <button class="icon-btn" id="bmBtn" aria-label="حفظ العلامة"></button>
+  </div>
+  <div class="page" style="padding-top:0">
+    <div id="bismillah" class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="ayahs" id="ayahs"></div>
+    <div class="row" style="justify-content:center;padding:22px 0 8px;gap:8px">
+      <button class="btn ghost" id="prevSurah">السورة السابقة</button>
+      <button class="btn ghost" id="nextSurah">السورة التالية</button>
+    </div>
+  </div>
+</main>
+
+<div class="player-bar" id="playerBar" hidden>
+  <button class="play-btn" id="playBtn"></button>
+  <div style="flex:1;min-width:0"><div class="p-title" id="pTitle"></div><div class="p-sub" id="pSub"></div></div>
+  <button class="icon-btn" id="reciterBtn" aria-label="القارئ"></button>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/data/quran.js"></script>
+<script src="js/data/media.js"></script>
+<script src="js/quran-page.js"></script>
+</body>
+</html>
